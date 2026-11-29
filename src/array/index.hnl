@@ -1,6 +1,10 @@
 --- array -- the pure-handl `array` package.
 ---
 --- Import as `from "../collections/array" import * as array`.
+---
+--- NOTE: `first` is a reserved keyword in the canonical grammar, so
+--- `first.hnl` exports the arrow as `first_`; the public `array.first`
+--- surface is assembled by `src/array.hnl`'s record (`first: first_v`).
 
 from "./at" export at
 from "./chunk" export chunk
@@ -12,7 +16,7 @@ from "./deep_flatten" export deep_flatten
 from "./drop" export drop
 from "./enumerate" export enumerate
 from "./fill" export fill
-from "./first" export first
+from "./first" export first_
 from "./flatten" export flatten
 from "./index_of" export index_of
 from "./insert_at" export insert_at

@@ -23,7 +23,7 @@ from "concat" import concat
 from "contains" import contains
 from "index_of" import index_of
 from "slice" import slice
-from "first" import first as first_v
+from "first" import first_
 from "last" import last
 from "at" import at
 from "pop" import pop
@@ -56,7 +56,7 @@ from "pluck" import pluck
   contains: contains,
   index_of: index_of,
   slice: slice,
-  first: first_v,
+  first: first_,
   last: last,
   at: at,
   pop: pop,

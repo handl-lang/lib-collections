@@ -12,14 +12,13 @@ from "./reverse.hnl" import reverse
 --- `array.windows([1, 2, 3, 4], 2)`
 --- -- => [[1, 2], [2, 3], [3, 4]]
 ---
-export windows<T>: (List(T), Nat) ~>[1] List(List(T)) := (xs, size) ~> do {
-  if size < 1 {
-    null
-  } else {
+export windows<T> := (xs, size) ~> do {
+  out := null
+  if size >= 1 {
     do {
       l := len(xs)
       if size > l {
-        []
+        out := []
       } else {
         do {
           out := []
@@ -32,9 +31,10 @@ export windows<T>: (List(T), Nat) ~>[1] List(List(T)) := (xs, size) ~> do {
               start := start + 1
             }
           }
-          reverse(out)
+          out := reverse(out)
         }
       }
     }
   }
+  out
 }

@@ -9,17 +9,14 @@ from "./concat.hnl" import concat
 --- `array.deep_flatten([[1, [2]], 3, [[[4]]]])`
 --- -- => [1, 2, 3, 4]
 ---
-export deep_flatten<T>: List(T) ~>[1] List(T) := (xs) ~> do {
-  go := (self, ys) ~> do {
-    out := []
-    for x in ys {
-      if is_arr(x) {
-        out := concat(out, self(self, x))
-      } else {
-        out := concat(out, [x])
-      }
+export deep_flatten<T> := (xs) ~> do {
+  out := []
+  for x in xs {
+    if is_arr(x) {
+      out := concat(out, deep_flatten(x))
+    } else {
+      out := concat(out, [x])
     }
-    out
   }
-  go(go, xs)
+  out
 }

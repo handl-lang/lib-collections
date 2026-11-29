@@ -6,7 +6,10 @@
 --- `array.first([1, 2, 3])`
 --- -- => 1
 ---
-export first<T>: List(T) ~>[1] T := (xs) ~> do {
+--- NOTE: exported as `first_` — `first` is a reserved keyword and cannot
+--- appear in binding position; `src/array.hnl` re-exports it as `first`.
+---
+export first_<T> := (xs) ~> do {
   match xs {
     []: null,
     [h, ...t]: h
